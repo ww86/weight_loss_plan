@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+
+    <!-- Premium Academic Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="floating-controls">
+    <button class="btn btn-primary" onclick="exportDocumentToPDF()">
+        <span>📄</span> Export PDF
+    </button>
+</nav>
+
+<main class="document-canvas" id="printable-canvas">
+
+    <header class="doc-header">
+        <h1 class="doc-title" id="rendered-doc-title"></h1>
+        <div class="doc-meta">
+            <span id="rendered-doc-subheading"></span>
+        </div>
+    </header>
+
+    <!-- Refined Strategy Overview (formerly executive summary) -->
+    <section class="strategy-overview">
+        <div class="strategy-pillars">
+            <div class="pillar">
+                <span class="pillar-title">Psychological</span>
+                <p class="pillar-desc">Optimize for psychological difficulty.</p>
+            </div>
+            <div class="pillar">
+                <span class="pillar-title">Scientific</span>
+                <p class="pillar-desc">Research, question & verify while making plans.</p>
+            </div>
+            <div class="pillar">
+                <span class="pillar-title">Long-term</span>
+                <p class="pillar-desc">Seek habit formation and create long-term change.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Foreword Section -->
+    <section class="foreword-section">
+        <p class="foreword-text">
+            The above 3 aspects form the basis of a strategy.
+            The core intent is for you to think in these terms to improve your chances of being successful with your goal.
+            Planning and doing something you're naturally interested in is efficient. Artificial plans are less likely to succeed.
+            Take psychology into account:
+            Most people have an idea how to lose weight, but might not have the motivation.
+            Therefore, you can design your plans with psychology in mind.
+            Being scientific:
+            It's more about the mindset. Actively seek information on your own,
+            and don't just believe everything out there, instead question and verify claims.
+            Long-term:
+            Consistency is key and forming new habits is difficult. Establishing routines is important.
+            The single most important mechanism of weight loss is to consume more calories and in-take less calories.
+
+        </p>
+    </section>
+
+    <article class="doc-body" id="rendered-plan-body">
+        <!-- Plan items injected here -->
+    </article>
+
+    <!-- Supplemental Section: Tips, tricks and hacks -->
+    <section class="supplemental-section">
+        <h2 class="section-label">Tips, tricks and hacks</h2>
+        <div id="rendered-tips-container" class="tips-grid">
+            <!-- Supplemental items injected here -->
+        </div>
+    </section>
+
+</main>
+
+<script>
+    const DOCUMENT_CONFIG = {
+        title: "Strategy & program",
+        subheading: "For weight loss"
+    };
+
+    const STRATEGIC_PLAN = [
+        {
+            number: "1.",
+            title: "Learn to cook a healthy meal",
+            text: "Learning to cook a meal that you actually like, and that is healthy, is a skill that helps you long term.",
+            points: [
+                "Research the ingredients and cooking online.",
+                "It has to be something that you actually like.",
+                "Ideally, write down the recipe.",
+                "Consider effort and price: If it takes a long time to cook, or if it's too expensive, it's difficult to do often.",
+            ]
+        },
+        {
+            number: "2.",
+            title: "Establish a healthy sleeping regime",
+            text: "Sleep affects the immune system, hormones and metabolism.",
+            points: [
+                "Sleep affects ghrelin and leptin levels, which regulate appetite and feeling satiated.",
+                "Circadian rhythm modulates the immune system and affects hormonal balance. (E.g. Melatonin)",
+                "If you have slept well it's easier to lose weight and feel energetic which helps with daily activity.",
+                "Essentially, sleep at night, don't sleep too little, sleeping too much is not as bad but not good either."
+            ]
+        },
+        {
+            number: "3.",
+            title: "Build muscle mass. (BMR, RBR)",
+            text: "Muscle requires calories to maintain.",
+            points: [
+                "Increasing lean muscle mass raises the basal metabolic rate (BMR), also referred to as the resting metabolic rate (RMR).",
+                "Muscle tissue requires continuous caloric upkeep for maintenance, resulting in higher daily energy consumption at rest."
+            ]
+        },
+        {
+            number: "4.",
+            title: "Go to the gym once a week (BMR, RBR)",
+            text: "Showing up is half the work, and picking up this habit puts you in a position where it's much easier to start losing weight. Note: If you have difficulty in seeing yourself as a person who goes to the gym, then skip this item. It regardless belongs to the list, because of it's high synergy with the strategy outline, point 3., and affecting BMR/RBR. ",
+            points: [
+                "The gym is a place where you can engage in exercises that target muscles or muscle groups of your choice.",
+                "You can research different exercises online, and work out in a way that interests you.",
+                "Once you build up muscle mass, your basal metabolic rate (BMR, RBR) increases and losing weight becomes easier relative to caloric intake in the long-term.",
+            ]
+        },
+        {
+            number: "5.",
+            title: "Favour protein over fat and carbohydrates in the diet (HPD),(DIT)",
+            text: "High protein diets (HPD) influence satiety, and energy consumption through dietary induced thermogenesis (DIT).",
+            points: [
+                "Macronutrients are interchangeable energy sources with specific caloric densities (Protein: 4 kcal/g, Carbohydrates: 4 kcal/g, Fat: 9 kcal/g).",
+                "Protein consumption influences hormones that regulate satiety, which can increase the perception of fullness, making it easier to reduce total caloric intake.",
+                "The metabolic processing of protein results in comparatively higher dietary induced thermogenesis (DIT), increasing total energy consumption, making it relatively easier to lose weight compared to total caloric intake."
+            ]
+        },
+        {
+            number: "6.",
+            title: "Moderate, pivot, or quit unhealthy habits",
+            text: "Pivot to a healthier alternative or moderate unhealthy habits like fast food or candy. It's easier to pivot, than it is to quit something entirely, and it's also easier to reduce the quantity than it is to quit entirely.",
+            points: [
+                "Moderation: Make a deal with yourself that you're only having fastfood or other unhealthy things like candy only once a week, on a given day, for example. Pizza on Fridays? Etc.",
+                "Pivoting: Investigate your options and attempt to pivot to a healthier option. If you want to eat outside, perhaps you can find a healthy option. If you want something that tastes good, perhaps there's something less unhealthy that you also like. ",
+                "Quitting: If you can quit bad habits entirely, that's better, but also more difficult.",
+                "It's especially important to quit unhealthy habits like smoking or other substance use issues.",
+            ]
+        },
+        {
+            number: "7.",
+            title: "Find yourself a new hobby",
+            text: "Ideally, you could find yourself a new hobby that involves physical exercise. Showing up and meeting people can make you feel energetic, and you might also become enthusiastic about the new hobby, which will naturally help with exercise motivation as well.",
+            points: [
+                "Investigate activites you could participate in your local area online or in newspapers.",
+                "Try and find something that interests you. Participation is good for daily activity levels in the long-term.",
+            ]
+        },
+        {
+            number: "8.",
+            title: "Avoid processed foods",
+            text: "Many processed foods are unhealthy, but not all.",
+            points: [
+                "Processing is not inherently unhealthy, rather industry goals are orthogonal with individual goals, but not linearly independent.",
+                "Some processes are unhealthy, some neutral and others are even beneficial, identifying the health effects of food processing and researching how they mediate health effects is complex and difficult.",
+                "As a general strategy, avoiding processed foods is effective unless the health implications are known on a case-by-case basis.",
+                "If you have the time and interest, then do find out and research how processed foods are implicated in health in detail."
+            ]
+        },
+        {
+            number: "9.",
+            title: "Start reading package labels",
+            text: "Taking up the habit of reading package labels puts you in a position where you are better equipped to make informed life style decisions.",
+            points: [
+                "Reading package labels helps you monitor total calorie intake.",
+                "You'll have a better idea of how the things you eat affect your health.",
+            ]
+        },
+        {
+            number: "10.",
+            title: "Hight Intensity Interval Training (HIIT)",
+            text: "Work out sessions composed of series of intense exercises with breaks in between, High Intensity Interval Training (HIIT), are more effective for losing weight than longer sessions of steady exercise.",
+            points: [
+                "HIIT can be more time-efficient for metabolic conditioning compared to steady-state cardio.",
+                "However, all exercise is good, and if you have the time and the will to do long periods of steady-state cardio, that's also good."
+            ]
+        },
+        {
+            number: "11.",
+            title: "Light exercise with long duration",
+            text: "Light exercise with long duration such as going for walks can be a cognitively easy method for burning calories, but they take time.",
+            points: [
+                "I wanted to add point 11. to emphasize that long work outs are also useful, with a note that the in-efficiency makes them difficult to organize.",
+                "Hence this is not really a recommendation, because it's not optimal for many people, and high intensity work outs are more effective."
+            ]
+        },
+        {
+            number: "12.",
+            title: "Daily morning workout routine",
+            text: "Establishing a brief exercise routine supports metabolic activation and psychological readiness for the day. Start small, do 10 push ups or squats before taking a shower, for example.",
+            points: [
+                "A consistent morning routine reinforces the self-identity as a physically active individual, and increases metabolic activation.",
+                "Establish the routine first, worry about quantity later: Long-term adherence without excessive cognitive load."
+            ]
+        },
+        {
+            number: "13.",
+            title: "Maintain high standards for personal hygiene.",
+            text: "Taking a shower every morning, brushing your teeth twice a day, washing your hands before a meal, and keeping yourself clean are important for consistency in daily activites, and are psychologically useful for self-esteem, and taking care of yourself on a regular basis.",
+            points: [
+                "Maintaining oral and skin hygiene, and washing your hands before a meal, are linked to a healthy oral and gut microbiome, supporting overall systemic health.",
+                "While personal hygiene is *not* clearly implicated in obesity, with some individuals obesity is linked with abnormal gut microbiome. This relationship is questionable.",
+                "Oral hygiene affects systemic inflammation, which is also implicated in weight mediated diseases.",
+                "Consistent hygiene routines provide a psychological framework that improves habit consistency for more challenging objectives.",
+                "Consistency is key for change."
+            ]
+        }
+    ];
+
+    const SUPPLEMENTAL_TIPS = [
+        {
+            title: "Volumetric fibers",
+            desc: "Consumption of low-calorie, high-volume foods rich in fibre content can work for some people."
+        },
+        {
+            title: "Having a glass of water with green tea in the morning",
+            desc: "Green tea contains catechins and caffeine that may provide subtle support for energy expenditure through dierary induced thermogenesis (DIT), and you're less likely to have other beverages that contain calories during breakfast, and you're more likely to eat slightly less during breakfast, due to increased sense of satiation. While the effect of this trick is small, it's also psychologically very easy to do, hence worthwhile."
+        },
+
+    ];
+
+    window.onload = function() {
+        compileDocument();
+    };
+
+    function compileDocument() {
+        document.getElementById('rendered-doc-title').innerText = DOCUMENT_CONFIG.title;
+        document.getElementById('rendered-doc-subheading').innerText = DOCUMENT_CONFIG.subheading;
+
+        // Render Main Plan
+        const bodyContainer = document.getElementById('rendered-plan-body');
+        bodyContainer.innerHTML = '';
+
+        STRATEGIC_PLAN.forEach(item => {
+            const block = document.createElement('div');
+            block.className = 'plan-item';
+
+            const bulletPoints = item.points.map(p => `<li>${p}</li>`).join('');
+
+            block.innerHTML = `
+                <div class="item-header">
+                    <span class="item-number">${item.number}</span>
+                    <span class="item-title">${item.title}</span>
+                </div>
+                <div class="item-substance">
+                    <p class="item-lead-text">${item.text}</p>
+                    <ul class="item-bullets">${bulletPoints}</ul>
+                </div>
+            `;
+            bodyContainer.appendChild(block);
+        });
+
+        // Render Tips
+        const tipsContainer = document.getElementById('rendered-tips-container');
+        tipsContainer.innerHTML = '';
+
+        SUPPLEMENTAL_TIPS.forEach(tip => {
+            const tipItem = document.createElement('div');
+            tipItem.className = 'tip-item';
+            tipItem.innerHTML = `
+                <span class="tip-title">${tip.title}</span>
+                <p class="tip-desc">${tip.desc}</p>
+            `;
+            tipsContainer.appendChild(tipItem);
+        });
+    }
+
+    function exportDocumentToPDF() {
+        const originalTitle = document.title;
+        document.title = ""; // Temporarily clear title to avoid it appearing in headers
+        window.print();
+        document.title = originalTitle;
+    }
+</script>
+
+</body>
+</html>

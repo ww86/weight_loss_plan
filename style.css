@@ -1,0 +1,324 @@
+:root {
+    /* Color Palette */
+    --bg-body: #f7f6f2;
+    --bg-panel: #ffffff;
+    --border-primary: #e8e5db;
+    --text-primary: #121211;
+    --text-secondary: #403e3a;
+    --text-muted: #807c72;
+
+    /* High-End Fonts */
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Source Serif 4', serif;
+    --font-ui: 'Inter', sans-serif;
+
+    --shadow-md: 0 15px 50px rgba(0, 0, 0, 0.05);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Ensure the background covers the full document even when scrolling */
+html {
+    height: 100%;
+    background-color: var(--bg-body);
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-body);
+    color: var(--text-primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100%; /* Allow body to grow with content */
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Floating UI */
+.floating-controls {
+    position: fixed;
+    top: 1rem;
+    right: 1.5rem;
+    z-index: 1000;
+}
+
+.btn {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-primary);
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.65rem 1.1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* 📄 STRICT A4 Document Canvas */
+.document-canvas {
+    width: 210mm;
+    min-height: 297mm;
+    background-color: var(--bg-panel);
+    border-left: 1px solid var(--border-primary);
+    border-right: 1px solid var(--border-primary);
+    padding: 12mm 20mm;
+    box-shadow: var(--shadow-md);
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.doc-header {
+    text-align: center;
+    padding-bottom: 0.75rem;
+}
+
+.doc-title {
+    font-family: var(--font-heading);
+    font-size: 2.25rem;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+}
+
+.doc-meta {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-style: italic;
+}
+
+/* Strategy Pillars */
+.strategy-overview {
+    margin-bottom: 1rem;
+    border-top: 1px solid var(--border-primary);
+    border-bottom: 1px solid var(--border-primary);
+    padding: 0.75rem 0;
+}
+
+/* Foreword Section */
+.foreword-section {
+    margin-bottom: 1.5rem;
+    padding: 0 1rem;
+}
+
+.foreword-text {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    text-align: justify;
+    font-style: italic;
+    opacity: 0.9;
+}
+
+.section-label {
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+    display: block;
+    text-align: center;
+}
+
+.strategy-pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.pillar {
+    text-align: center;
+}
+
+.pillar-title {
+    display: block;
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    font-weight: 800;
+    margin-bottom: 0.25rem;
+    color: var(--text-muted);
+}
+
+.pillar-desc {
+    font-size: 0.75rem !important;
+    line-height: 1.3 !important;
+    color: var(--text-secondary) !important;
+    font-weight: 500;
+}
+
+/* Plan Items */
+.doc-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.plan-item {
+    break-inside: avoid; /* Prevents splitting across PDF pages */
+    margin-bottom: 1.5rem;
+}
+
+.item-header {
+    margin-bottom: 0.15rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+}
+
+.item-number {
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    font-weight: 800;
+}
+
+.item-title {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.item-substance {
+    padding-left: 2rem;
+}
+
+.item-lead-text {
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: var(--text-secondary);
+    margin-bottom: 0.2rem;
+    text-align: justify;
+}
+
+.item-bullets {
+    list-style-type: disc;
+    padding-left: 1rem;
+}
+
+.item-bullets li {
+    font-size: 0.78rem;
+    line-height: 1.3;
+    color: var(--text-secondary);
+    margin-bottom: 0.05rem;
+    opacity: 0.85;
+}
+
+/* Supplemental Section */
+.supplemental-section {
+    margin-top: 2rem;
+    border-top: 1px solid var(--border-primary);
+    padding-top: 1rem;
+}
+
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem 2rem;
+    padding: 0 1rem;
+}
+
+.tip-item {
+    margin-bottom: 0.5rem;
+}
+
+.tip-title {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.15rem;
+}
+
+.tip-desc {
+    font-size: 0.75rem !important;
+    line-height: 1.3 !important;
+    color: var(--text-secondary) !important;
+    margin: 0 !important;
+}
+
+/* Mobile */
+@media (max-width: 220mm) {
+    .document-canvas {
+        width: 100%;
+        height: auto;
+        min-height: 100vh;
+        border: none;
+        padding: 2rem 1rem;
+    }
+    .item-substance {
+        padding-left: 1.5rem;
+    }
+    .tips-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 🖨️ PDF EXPORT */
+@media print {
+    @page { 
+        size: A4; 
+        margin: 0; /* Removes browser-generated headers and footers */
+    }
+    
+    html, body {
+        height: auto;
+        background: white !important;
+    }
+
+    body { 
+        display: block !important; 
+        padding: 0 !important; 
+        margin: 15mm 20mm !important; /* Re-applies margins to the content itself */
+    }
+    
+    .floating-controls { 
+        display: none !important; 
+    }
+    
+    .document-canvas {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        display: block !important;
+        overflow: visible !important;
+    }
+
+    .plan-item {
+        break-inside: avoid-page;
+        page-break-inside: avoid;
+        margin-bottom: 2rem;
+    }
+
+    /* Strategy pillars should also stay together */
+    .strategy-overview, .supplemental-section {
+        break-inside: avoid;
+    }
+
+    .tips-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
